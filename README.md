@@ -1,36 +1,37 @@
 # DEUS ORDO
 
-A one-page GitHub Pages site with membership inquiries and community support requests, built with HTML, CSS, and vanilla JavaScript.
+A standalone invitation to join a brotherhood of men who strengthen themselves, support one another, and serve their communities. Published at https://deusordo.github.io/men/.
 
-- `index.html` contains the landing page, form, and Formspree configuration.
-- `styles.css` controls the layout and responsive styles.
-- `site.js` handles opening, closing, focus, city suggestions, validation, and AJAX requests.
-- `support.js` handles validation and AJAX submission for the global community support form.
-- `us-places-2025.json` contains place names grouped by state from the [2025 U.S. Census Gazetteer national places file](https://www.census.gov/geographies/reference-files/2025/geo/gazetter-file.html). The form loads this file after the visitor starts typing a city. Visitors can enter a city manually.
-- `assets/deus-ordo/` contains the supplied logo artwork, favicon variants, and social preview. The hero uses `deus-ordo-logo-white.svg`.
+## Site structure
 
-## Preview locally
+- `index.html` contains the purpose, participation paths, four-stage journey, gathering, FAQ, and membership inquiry form.
+- `landing.css` provides the dark, responsive visual design, floating section navigation, form, and dialog styles.
+- `site.js` enhances the inline form into an accessible dialog, supplies city suggestions, validates entries, and submits inquiries to Formspree.
+- `experience.js` handles optional reveal effects, active section navigation, and the gathering date after its scheduled end.
+- `details.html` and `guide.html` redirect older entry points to the main invitation. The main site has no ecosystem navigation or external navigation links.
+- `assets/deus-ordo/` retains the original brand artwork, icons, and social preview.
+- `us-places-2025.json` supplies optional U.S. city suggestions from the 2025 U.S. Census Gazetteer. Manual entry remains available.
 
-From the project directory, run `python3 -m http.server 8000 --bind 127.0.0.1`. Open <http://127.0.0.1:8000/>. Open the form with **Join the Brotherhood** or **Attend as a Guest**. The guest button selects Guest. Close it with **×** or Escape.
+## Signup
 
-## Configure Formspree
+The configured Formspree endpoint is `https://formspree.io/f/xeagzwol`. Keep `action` and `data-formspree-form-id` on `#interest-form` synchronized when changing it. The public form ID is not a secret; never place private keys, inbox credentials, or submitted applicant data in the repository.
 
-1. DEUS ORDO shares VA’s Formspree form. Requests include the subject **DEUS ORDO — New Membership Request**. Review any inbox routing that matches the previous subject.
-2. To change endpoints, update the public ID in `data-formspree-form-id` on `#interest-form` in `index.html`. Leave it blank to disable submissions.
-3. The form captures first name, last name, email, optional phone number, state, city, participation interest, a message (optional for guests), and an explicit yes/no update preference. Submissions also include a combined `name` field for existing notifications and the combined `location` field in City, State format. The required `membership_interest` field sends Guest, Member, Builder, or Founder. The form displays the last choice as Chapter Founder. Treat Guest as a request for gathering information and track approved members separately. For custom notification templates, include `{{ membership_interest }}` and verify it in a test email. The checkbox starts unchecked. A request is an inquiry and stays subject to review.
-4. The form uses Formspree’s [honeypot field](https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering). Keep Formspree’s spam filtering enabled.
-5. Community support uses the same form ID and sends **DEUS ORDO — Community Support Request** as its subject and `request_type=community_support` as a routing field. Route those requests separately from membership inquiries. Include the request type in any custom notification template that overrides the subject.
+Requests use the subject `DEUS ORDO — New Membership Request`. The form collects first and last name, email, optional phone, state, city, participation, a message, and optional updates consent. Participation values are `Guest`, `Member`, `Builder`, and `Founder` (displayed as Chapter Founder). A request begins a conversation; it does not automatically grant membership or a role.
 
-Never place an inbox address, API key, or applicant data in this repository.
+Join actions select Member. Guest actions select Guest. With JavaScript, the message is optional for guests and required for other participation choices. Updates consent starts unchecked and is sent explicitly as `yes` or `no`. The submission also includes combined `name` and `location` fields for existing notification routing.
 
-## Test
+The form is visible and submits normally without JavaScript. In that fallback, the message is optional and an absent updates checkbox means no opt-in. JavaScript enhances the form into a native modal dialog with focus restoration, validation, timeout handling, and inline confirmation. Failed requests preserve entered information; success is shown only after the endpoint confirms it. City suggestions are optional and do not restrict manual city entry. Keep Formspree spam filtering enabled and retain the `_gotcha` honeypot.
 
-With the ID blank, open the form and check that it shows the availability message and disables submissions. Intercept Formspree requests in browser tests. Check that both Join buttons select Member, the guest button selects Guest, changing state clears the city and suggestions, a manual city is accepted, phone is optional, and guests can leave the message blank. Check the participation values and subject in the request, unchecked consent by default, confirmation focus, and preservation of form data on error.
+## Gathering
 
-For community support, open the form from its disclosure. Check international city and country names, optional region and supporting information, the support request type and subject, and the review confirmation. Simulate a failed request and confirm that entries are preserved.
+The current announced gathering is December 16, 2026, 6–8 PM Central. Location details are sent by email. `experience.js` replaces dated gathering details with a general invitation after `2026-12-17T02:00:00Z` (8 PM Central). Update both the visible HTML and the JavaScript cutoff when announcing another gathering.
 
-With the site owner’s permission, send one clearly labeled test through the published site to verify delivery. Check the confirmation, Formspree dashboard, and notification inbox.
+## Preview and verification
 
-## Deploy or update
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open http://127.0.0.1:8000/.
 
-The publishing source is the root of the `main` branch in [deusordo/men](https://github.com/deusordo/men). Commit site changes to `main`, wait for the GitHub Pages build, then check the [public site](https://deusordo.github.io/men/). Keep asset paths relative. When a stylesheet or script changes, update its version query in `index.html` so browsers fetch the new file.
+Check keyboard navigation, the Join and Guest selections, Escape and close-button behavior, form validation, manual city entry, error preservation, and mobile wrapping. Test Formspree requests with mocked responses; do not submit real applicant or test data without authorization. The layout supports reduced motion and does not rely on animation to expose content.
+
+## Publish
+
+GitHub Pages serves the repository root on `main`. Publish the seven changed text files together, wait for the Pages build, and verify the public page. Keep asset paths relative and update the version query on changed CSS and JavaScript references to avoid stale browser caches.
