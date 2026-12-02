@@ -65,6 +65,8 @@ h1 { font-size: clamp(61px, 6.65vw, 98px); line-height: .99; letter-spacing: -.0
 .button-secondary:hover { background: var(--surface-raised); border-color: var(--muted); }
 .text-link { display: inline-flex; align-items: center; gap: 18px; padding-block: 8px; font-size: 12px; color: var(--muted); transition: color .18s; }
 .text-link:hover { color: var(--ink); }
+.direction-icon { display: block; width: 14px; height: 14px; flex: 0 0 14px; }
+.arrow .direction-icon { width: 17px; height: 17px; }
 .arrow { display: inline-block; font-size: 17px; line-height: 1; transition: transform .2s; }
 a:hover > .arrow, button:hover > .arrow { transform: translate(2px,-2px); }
 .hero-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; margin: 0; padding: 20px 0 45px; }
